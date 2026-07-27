@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt Engineer — Write the prompt you meant to write</title>
+<meta name="description" content="Prompt Engineer is a Chrome extension that expands rough ideas into detailed AI prompts and gives you nine writing tools, right inside any text box on the web.">
+<link rel="icon" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F2F3ED;
+    --paper:#FBFBF8;
+    --ink:#181A1E;
+    --muted:#6B6E60;
+    --line:#DEDFD1;
+    --line-strong:#C6C8B7;
+    --highlight:#FFD400;
+    --highlight-soft:#FFF3B0;
+    --action:#3B32CE;
+    --action-dark:#2A22A6;
+    --action-tint:#EDEBFC;
+    --action-ink:#FCFCFA;
+    --card:#FFFFFF;
+    --shadow-1: 0 1px 2px rgba(24,26,30,.04);
+    --shadow-2: 0 12px 32px -14px rgba(24,26,30,.18);
+    --shadow-3: 0 30px 70px -30px rgba(24,26,30,.32);
+    --radius-lg:22px;
+    --radius-md:16px;
+    --radius-sm:11px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  ::selection{background:var(--highlight);color:var(--ink);}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  /* subtle paper grain */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.02 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  h1,h2,h3{font-family:'Fraunces',serif;font-weight:600;line-height:1.06;margin:0 0 .4em;letter-spacing:-.01em;}
+  em{font-style:italic;color:var(--action);}
+  p{margin:0 0 1em;}
+  a{color:inherit;}
+  svg.ico{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:block;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 28px;position:relative;z-index:1;}
+  section{padding:104px 0;position:relative;z-index:1;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;
+    color:var(--action);font-weight:600;display:inline-flex;align-items:center;gap:9px;margin-bottom:20px;
+  }
+  .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--highlight);box-shadow:0 0 0 4px rgba(255,212,0,.22);}
+
+  /* ---------- nav ---------- */
+  header.nav{position:sticky;top:0;z-index:60;background:rgba(242,243,237,.78);backdrop-filter:blur(14px) saturate(160%);border-bottom:1px solid var(--line);}
+  .nav-row{display:flex;align-items:center;justify-content:space-between;padding:15px 0;}
+  .brand{display:flex;align-items:center;gap:10px;font-family:'Fraunces',serif;font-weight:600;font-size:18.5px;}
+  .brand img{width:26px;height:26px;border-radius:7px;display:block;box-shadow:0 2px 6px rgba(0,0,0,.14);}
+  nav.links{display:flex;gap:30px;font-size:14px;color:var(--muted);}
+  nav.links a{text-decoration:none;transition:color .15s;position:relative;}
+  nav.links a:hover{color:var(--ink);}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:600;font-size:14.5px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .18s cubic-bezier(.2,.8,.2,1), box-shadow .18s, background .18s;white-space:nowrap;}
+  .btn svg{width:16px;height:16px;}
+  .btn-primary{background:var(--action);color:var(--action-ink);box-shadow:0 1px 0 rgba(255,255,255,.12) inset, var(--shadow-2);}
+  .btn-primary:hover{background:var(--action-dark);transform:translateY(-2px);box-shadow:0 1px 0 rgba(255,255,255,.12) inset, 0 16px 34px -14px rgba(59,50,206,.5);}
+  .btn-ghost{background:var(--card);color:var(--ink);border-color:var(--line-strong);}
+  .btn-ghost:hover{border-color:var(--ink);transform:translateY(-1px);}
+  .btn-sm{padding:9px 18px;font-size:13.5px;}
+
+  /* ---------- hero ---------- */
+  .hero{padding:76px 0 30px;}
+  .hero-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:60px;align-items:center;}
+  .hero h1{font-size:clamp(36px,4.7vw,56px);}
+  .hero p.lead{font-size:18.5px;color:var(--muted);max-width:44ch;}
+  .hero-cta{display:flex;align-items:center;gap:16px;margin-top:30px;flex-wrap:wrap;}
+  .hero-note{display:flex;align-items:center;gap:18px;margin-top:26px;flex-wrap:wrap;}
+  .hero-note span{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);}
+  .hero-note svg{width:15px;height:15px;color:var(--action);flex:none;}
+
+  /* ---------- browser mockup (signature element) ---------- */
+  .stage{position:relative;}
+  .stage::before{
+    content:"";position:absolute;inset:-60px -40px auto -40px;height:420px;z-index:-1;
+    background:radial-gradient(closest-side, rgba(59,50,206,.14), transparent 70%);
+    filter:blur(6px);
+  }
+  .browser{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);
+    box-shadow:var(--shadow-3);overflow:hidden;
+  }
+  .browser-chrome{
+    display:flex;align-items:center;gap:14px;padding:12px 16px;background:#EFF0E8;border-bottom:1px solid var(--line);
+  }
+  .traffic{display:flex;gap:7px;flex:none;}
+  .traffic span{width:10px;height:10px;border-radius:50%;display:block;}
+  .traffic span:nth-child(1){background:#FF6259;}
+  .traffic span:nth-child(2){background:#FFBD2E;}
+  .traffic span:nth-child(3){background:#28C93F;}
+  .addr{flex:1;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 12px;font-size:12.5px;color:var(--muted);font-family:'IBM Plex Mono',monospace;}
+  .addr svg{width:12px;height:12px;color:var(--muted);flex:none;}
+  .browser-ext-icon{
+    flex:none;width:26px;height:26px;border-radius:7px;background:var(--ink);display:flex;align-items:center;justify-content:center;
+    box-shadow:0 0 0 2px rgba(255,212,0,.55);
+  }
+  .browser-ext-icon img{width:16px;height:16px;filter:brightness(0) invert(1);}
+  .browser-body{padding:36px 34px 46px;background:
+    radial-gradient(600px 260px at 15% -10%, rgba(59,50,206,.05), transparent 60%);
+  }
+  .compose{display:flex;gap:14px;}
+  .avatar{width:42px;height:42px;border-radius:50%;flex:none;background:linear-gradient(135deg,#3B32CE,#7A6CFF);box-shadow:var(--shadow-1);}
+  .compose-body{flex:1;min-width:0;}
+  .compose-name{font-weight:700;font-size:14.5px;margin-bottom:2px;}
+  .compose-sub{font-size:12.5px;color:var(--muted);margin-bottom:14px;}
+  .demo-field{
+    border:1.5px solid var(--line);border-radius:14px;padding:20px;min-height:96px;font-size:15.5px;background:#fff;
+    position:relative;box-shadow:var(--shadow-1);
+  }
+  .demo-field .cursor{display:inline-block;width:2px;height:1.05em;background:var(--action);vertical-align:-3px;animation:blink 1s steps(1) infinite;}
+  @keyframes blink{50%{opacity:0;}}
+  mark{background:linear-gradient(to top, var(--highlight-soft) 46%, transparent 46%);padding:0 1px;border-radius:2px;}
+  .pill-toolbar{
+    position:relative;margin:16px 0 0 6px;display:inline-flex;gap:6px;align-items:center;background:var(--ink);color:#fff;
+    border-radius:999px;padding:7px 8px;box-shadow:var(--shadow-2);font-size:12.8px;
+  }
+  .pill-toolbar .chip{display:flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.075);transition:background .18s;}
+  .pill-toolbar .chip svg{width:13px;height:13px;}
+  .pill-toolbar .chip.active{background:var(--highlight);color:var(--ink);font-weight:700;}
+  .pill-toolbar .chip.key{font-family:'IBM Plex Mono',monospace;color:#B9BBCB;}
+  .cursor-arrow{
+    position:absolute;width:20px;height:20px;pointer-events:none;color:var(--ink);
+    filter:drop-shadow(0 3px 5px rgba(0,0,0,.25));
+    transition:left .5s cubic-bezier(.2,.8,.2,1), top .5s cubic-bezier(.2,.8,.2,1), opacity .3s;
+  }
+  .works-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:24px;padding-top:20px;border-top:1px dashed var(--line);}
+  .works-row span.label{font-size:12px;color:var(--muted);margin-right:4px;}
+  .works-chip{font-size:12px;font-weight:600;color:var(--muted);background:var(--bg);border:1px solid var(--line);padding:5px 11px;border-radius:999px;}
+
+  /* ---------- features ---------- */
+  .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px;}
+  .feature-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius-md);padding:30px;
+    position:relative;overflow:hidden;box-shadow:var(--shadow-1);transition:box-shadow .2s, transform .2s;
+  }
+  .feature-card:hover{box-shadow:var(--shadow-2);transform:translateY(-3px);}
+  .feature-card .ico-wrap{
+    width:44px;height:44px;border-radius:12px;background:var(--action-tint);color:var(--action);
+    display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:18px;
+  }
+  .feature-card .ico-wrap svg{width:21px;height:21px;}
+  .feature-card h3{font-size:19.5px;margin-bottom:8px;}
+  .feature-card p{color:var(--muted);font-size:14.5px;margin:0;}
+
+  /* ---------- section head ---------- */
+  .section-head{max-width:660px;margin-bottom:8px;}
+  .section-head h2{font-size:clamp(27px,3.5vw,38px);}
+  .section-head p{color:var(--muted);font-size:16.5px;}
+  .center{text-align:center;margin-left:auto;margin-right:auto;}
+  .center .eyebrow{justify-content:center;}
+
+  /* ---------- tools (interactive) ---------- */
+  .tools-shell{display:grid;grid-template-columns:.86fr 1.14fr;gap:26px;margin-top:46px;align-items:stretch;}
+  .tools-list{display:flex;flex-direction:column;gap:6px;}
+  .tool-tab{
+    display:flex;align-items:center;gap:13px;padding:13px 16px;border-radius:12px;border:1px solid transparent;
+    cursor:pointer;background:transparent;text-align:left;width:100%;font:inherit;color:var(--ink);transition:background .15s,border-color .15s;
+  }
+  .tool-tab .ico-wrap{width:34px;height:34px;border-radius:9px;background:var(--paper);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;flex:none;color:var(--muted);}
+  .tool-tab .ico-wrap svg{width:16px;height:16px;}
+  .tool-tab strong{display:block;font-size:14.5px;}
+  .tool-tab span{font-size:12.5px;color:var(--muted);}
+  .tool-tab.active{background:var(--card);border-color:var(--line);box-shadow:var(--shadow-1);}
+  .tool-tab.active .ico-wrap{background:var(--ink);border-color:var(--ink);color:var(--highlight);}
+  .tool-preview{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius-md);padding:30px;
+    display:flex;flex-direction:column;box-shadow:var(--shadow-1);
+  }
+  .tool-preview .kicker{font-size:12px;color:var(--muted);font-family:'IBM Plex Mono',monospace;margin-bottom:14px;letter-spacing:.03em;}
+  .preview-panes{display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1;}
+  .pane{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.8px;background:var(--paper);min-height:150px;}
+  .pane.out{background:var(--action-tint);border-color:#D6D2F7;}
+  .pane .pane-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;margin-bottom:10px;}
+  .pane.out .pane-label{color:var(--action);}
+
+  /* ---------- how it works ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:52px;background:var(--line);border-radius:var(--radius-md);overflow:hidden;border:1px solid var(--line);}
+  .step{background:var(--card);padding:34px 30px;position:relative;}
+  .step .num{font-family:'Fraunces',serif;font-size:15px;font-weight:600;color:var(--action);display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--action-tint);margin-bottom:16px;}
+  .step h3{font-size:18.5px;margin-bottom:8px;}
+  .step p{color:var(--muted);font-size:14.5px;margin:0;}
+
+  /* ---------- shortcuts ---------- */
+  .shortcuts-band{background:var(--ink);color:#ECEDE5;border-radius:26px;padding:56px;display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;position:relative;overflow:hidden;}
+  .shortcuts-band::before{content:"";position:absolute;inset:0;background:radial-gradient(500px 300px at 90% 0%, rgba(255,212,0,.08), transparent 60%);}
+  .shortcuts-band .section-head{position:relative;}
+  .shortcuts-band h2{color:#fff;}
+  .shortcuts-band .section-head p{color:#AEB1A0;}
+  kbd{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-bottom-width:2px;padding:4px 8px;border-radius:7px;color:#fff;}
+  .kbd-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative;}
+  .kbd-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.06);border-radius:11px;padding:12px 14px;font-size:13.5px;}
+  .kbd-row .left{display:flex;align-items:center;gap:9px;}
+  .kbd-row svg{width:14px;height:14px;color:#9497C7;}
+
+  /* ---------- pricing ---------- */
+  .currency-toggle{display:inline-flex;border:1px solid var(--line-strong);border-radius:999px;padding:4px;margin-top:22px;background:var(--card);}
+  .currency-toggle button{border:none;background:transparent;padding:8px 18px;border-radius:999px;font-size:13px;font-weight:600;font-family:'IBM Plex Mono',monospace;color:var(--muted);cursor:pointer;transition:background .15s,color .15s;}
+  .currency-toggle button.active{background:var(--ink);color:#fff;}
+  .pricing-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:38px;align-items:stretch;}
+  .plan{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:28px 24px;display:flex;flex-direction:column;position:relative;transition:transform .2s, box-shadow .2s;box-shadow:var(--shadow-1);}
+  .plan:hover{transform:translateY(-4px);box-shadow:var(--shadow-2);}
+  .plan.featured{border-color:var(--action);box-shadow:0 22px 48px -26px rgba(59,50,206,.5);}
+  .plan.featured:hover{transform:translateY(-6px);}
+  .plan-tag{position:absolute;top:-13px;left:24px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:var(--highlight);color:var(--ink);padding:5px 12px;border-radius:999px;box-shadow:var(--shadow-1);}
+  .plan h3{font-size:21px;margin-bottom:2px;}
+  .plan .tagline{font-size:13.5px;color:var(--muted);margin-bottom:20px;}
+  .plan .price{font-family:'Fraunces',serif;font-size:33px;display:inline;}
+  .plan .period{font-size:13px;color:var(--muted);margin:2px 0 20px;display:block;}
+  .plan ul{list-style:none;margin:0 0 24px;padding:0;flex:1;}
+  .plan li{font-size:13.5px;padding:9px 0;border-top:1px solid var(--line);display:flex;gap:9px;align-items:flex-start;color:var(--ink);}
+  .plan li:first-child{border-top:none;}
+  .plan li.off{color:var(--muted);}
+  .plan li svg{width:15px;height:15px;margin-top:2px;flex:none;color:var(--action);}
+  .plan li.off svg{color:var(--line-strong);}
+
+  /* ---------- faq ---------- */
+  .faq{max-width:760px;margin:46px auto 0;}
+  details{border-top:1px solid var(--line);padding:19px 2px;}
+  details:last-child{border-bottom:1px solid var(--line);}
+  summary{cursor:pointer;font-weight:600;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;}
+  summary::-webkit-details-marker{display:none;}
+  summary .plus{flex:none;width:20px;height:20px;position:relative;}
+  summary .plus::before,summary .plus::after{content:"";position:absolute;background:var(--ink);border-radius:2px;top:50%;left:50%;transform:translate(-50%,-50%);transition:transform .2s;}
+  summary .plus::before{width:12px;height:2px;}
+  summary .plus::after{width:2px;height:12px;}
+  details[open] summary .plus::after{transform:translate(-50%,-50%) rotate(90deg);opacity:0;}
+  details p{margin:13px 0 0;color:var(--muted);font-size:14.5px;}
+
+  /* ---------- final cta ---------- */
+  .final-cta{text-align:center;background:linear-gradient(180deg,var(--card),var(--paper));border:1px solid var(--line);border-radius:30px;padding:76px 32px;position:relative;overflow:hidden;}
+  .final-cta::before{content:"";position:absolute;inset:0;background:radial-gradient(480px 260px at 50% 0%, rgba(255,212,0,.16), transparent 65%);}
+  .final-cta h2{font-size:clamp(29px,4vw,42px);max-width:16ch;margin:0 auto 14px;position:relative;}
+  .final-cta p{color:var(--muted);max-width:44ch;margin:0 auto 30px;position:relative;}
+  .final-cta .btn{position:relative;}
+
+  footer{padding:44px 0 60px;color:var(--muted);font-size:13.5px;}
+  .foot-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line);padding-top:26px;}
+  .foot-links{display:flex;gap:22px;}
+  .foot-links a{text-decoration:none;}
+  .foot-links a:hover{color:var(--ink);}
+
+  /* sticky mini cta */
+  .sticky-cta{
+    position:fixed;right:24px;bottom:24px;z-index:70;display:flex;align-items:center;gap:10px;
+    background:var(--ink);color:#fff;padding:10px 12px 10px 16px;border-radius:999px;box-shadow:var(--shadow-3);
+    transform:translateY(90px) scale(.95);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.2,.8,.2,1), opacity .35s;
+  }
+  .sticky-cta.show{transform:translateY(0) scale(1);opacity:1;pointer-events:auto;}
+  .sticky-cta span{font-size:13.5px;font-weight:600;}
+  .sticky-cta a.btn{padding:9px 16px;font-size:13px;}
+
+  [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .65s cubic-bezier(.2,.7,.2,1), transform .65s cubic-bezier(.2,.7,.2,1);}
+  [data-reveal].in{opacity:1;transform:none;}
+
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr;}
+    .features-grid{grid-template-columns:repeat(2,1fr);}
+    .pricing-grid{grid-template-columns:repeat(2,1fr);}
+    .steps{grid-template-columns:1fr;}
+    .shortcuts-band{grid-template-columns:1fr;padding:40px 26px;}
+    .tools-shell{grid-template-columns:1fr;}
+    .preview-panes{grid-template-columns:1fr;}
+  }
+  @media (max-width:640px){
+    section{padding:68px 0;}
+    .features-grid,.pricing-grid{grid-template-columns:1fr;}
+    nav.links{display:none;}
+    .kbd-grid{grid-template-columns:1fr;}
+    .sticky-cta{left:16px;right:16px;justify-content:space-between;}
+  }
+  @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}
+  :focus-visible{outline:2px solid var(--action);outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<svg style="display:none">
+<defs>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3z"/><path d="M19 3l.6 1.8L21.4 5.4 19.6 6l-.6 1.8-.6-1.8L16.6 5.4 18.4 4.8 19 3z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></symbol>
+  <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2.2"/><line x1="6" y1="10" x2="6" y2="10"/><line x1="9" y1="10" x2="9" y2="10"/><line x1="12" y1="10" x2="12" y2="10"/><line x1="15" y1="10" x2="15" y2="10"/><line x1="18" y1="10" x2="18" y2="10"/><line x1="7" y1="14.5" x2="17" y2="14.5"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><line x1="3" y1="12" x2="21" y2="12"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="8,12.2 11,15.2 16,9"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="11" rx="2.2"/><path d="M8 8V6.5A2.5 2.5 0 0 1 10.5 4h3A2.5 2.5 0 0 1 16 6.5V8"/><line x1="3" y1="13.5" x2="21" y2="13.5"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 2.5c3 3 4 8 2.4 12.6h-4.8C8 10.5 9 5.5 12 2.5z"/><circle cx="12" cy="9.2" r="1.4" fill="currentColor" stroke="none"/><path d="M9.6 15.1 7 17.8l.4-3.6"/><path d="M14.4 15.1 17 17.8l-.4-3.6"/><path d="M10.5 19.5c.6.9 2.4.9 3 0"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></symbol>
+  <symbol id="i-align" viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="10.5" x2="14" y2="10.5"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="4" y1="19.5" x2="11" y2="19.5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><circle cx="5" cy="6" r="1.3" fill="currentColor" stroke="none"/><circle cx="5" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="5" cy="18" r="1.3" fill="currentColor" stroke="none"/><line x1="9.5" y1="6" x2="20" y2="6"/><line x1="9.5" y1="12" x2="20" y2="12"/><line x1="9.5" y1="18" x2="20" y2="18"/></symbol>
+  <symbol id="i-hash" viewBox="0 0 24 24"><line x1="9.5" y1="3.5" x2="7" y2="20.5"/><line x1="16.5" y1="3.5" x2="14" y2="20.5"/><line x1="3.5" y1="9" x2="21" y2="9"/><line x1="2.7" y1="15" x2="20.2" y2="15"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.5 5.6 6 .6-4.5 4 1.3 5.9L12 16.8l-5.3 2.8 1.3-5.9-4.5-4 6-.6z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><line x1="9" y1="4" x2="9" y2="4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="9.5" width="9" height="7" rx="1.5"/><path d="M6.5 9.5V7a2.5 2.5 0 0 1 5 0v2.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="5,13 10,18 19,7"/></symbol>
+  <symbol id="i-dash" viewBox="0 0 24 24"><line x1="6" y1="12" x2="18" y2="12"/></symbol>
+  <symbol id="i-cursor" viewBox="0 0 24 24"><path d="M4 3l6.5 17 2-7.2L20 10.5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M12.5 3 5 13.5h5.5L11 21l7.5-10.5H13z"/></symbol>
+</defs>
+</svg>
+
+<header class="nav">
+  <div class="wrap nav-row">
+    <div class="brand"><img src="data:image/png;base64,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" alt=""> Prompt Engineer</div>
+    <nav class="links">
+      <a href="#tools">Tools</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="PASTE_CHROME_WEB_STORE_LINK_HERE">Add to Chrome</a>
+  </div>
+</header>
+
+<main class="wrap hero">
+  <div class="hero-grid">
+    <div data-reveal>
+      <span class="eyebrow">A Chrome extension for anyone who types online</span>
+      <h1>Write the prompt you <em>meant</em> to write.</h1>
+      <p class="lead">Prompt Engineer lives inside every text box on the web. Turn a rough idea into a detailed AI prompt, fix your grammar, translate on the fly, or reach for one of nine writing tools — without ever leaving the page.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="PASTE_CHROME_WEB_STORE_LINK_HERE"><svg class="ico"><use href="#i-bolt"/></svg>Add to Chrome — it's free</a>
+        <a class="btn btn-ghost" href="#how">See how it works</a>
+      </div>
+      <div class="hero-note">
+        <span><svg class="ico"><use href="#i-lock"/></svg>No API key needed</span>
+        <span><svg class="ico"><use href="#i-globe"/></svg>Works on any website</span>
+        <span><svg class="ico"><use href="#i-shield"/></svg>Free plan included</span>
+      </div>
+    </div>
+
+    <div class="stage" data-reveal>
+      <div class="browser">
+        <div class="browser-chrome">
+          <div class="traffic"><span></span><span></span><span></span></div>
+          <div class="addr"><svg class="ico"><use href="#i-lock"/></svg>app.example.com/compose</div>
+          <div class="browser-ext-icon"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAMXElEQVR4nN2ae4xc1X3HP79zH/Pa2V3vy14/YhZssLEd8EutY6UpSYA4pmlo0lQoFSEUUJsWEpVWSpRGoUU0NAQ1EqRpSpRECk3lSJCmiSCBpBAaBAZMMMRgwLEBw9q73ufsPO/j/PrHzOzOzM7sOuofVfKTrubeM+fx/f5e53fPjIg7qPwGi/n/BvB/ld82Atr2FtXqs9a+UF3ooO36L7Oqtozt2K/h6iDNBBo7SuO90CwCKov7Kc1tnRaWNmPbNUibZm2edHkXagQlVIG3A1j/fgk87UUAg4jTfpJl5liGgC4G26iVswLYSaS2fPWyscI8CVP9bHTPDq60mECTLzcgbCTS0S+l5TK1OUzz1dgmHiY9RNearYCPGG9hnbNQUBsLaDPAVrCtfqksANK6O1RdQsQgxq3dO/NtVU0bxE2gIay8aA/vuuUzaJhEJQHiVuOknQKXJ9AQYK2D6mSksW/V3MY4iOuhKthQaxfVKwIbSfWKDSou4idAhezudzN062cJPvAetn727/ESvQhulaTUQAgdE4LbFr9qc7DWwc/zq/unIMagYoiDIuCS6uonme3GMQ5GBCNStYRWwdgooJibI1eYA5S5o89x5Ov34e65Av3OvQSFPIKLiKIoEDevrc1alaZSQrWZrdSAijanzRoYcVxsGIEafnf/Pi7+6B/R9fYtxF09BLEhjMDGVQyeIyQSUMmHzE1MMXn8FU499Bgvf//HlCKDs3kH9sjPedeOKzn8ys+ZKb6BmAjVGLDNmmxI64st0GSK+pjG1NkAPggYXLmWa776TwxceSkny3DiDMzMQqEA5TKEgeKlhAgYPRYzNQsM9NP39o2M7N/PZTffwIl/+BrPP3A/gyt3smPjjUzPBEyfOI5gquyXkMUWqGu+8XneD2vgjYONAlatehs3P3SAqa0bOHIsYHZCKc8YKjkhKoKGSmKFS26szBtP5AhyIZIx0O2jAwlY69G/I8mu8yC4/R4eufNOuru3UCwewVJCiUBjFmWVBgu0J9BqgUa/F4MxhnQyxd/+6D5m91zE4RcC8pMOwRmIZsEWLBpa/Kxh/MUp3np8DDSEhIDvQjoFPWmkLw3DPs4Gjz17fbwvfJn//uoXcRJpbFyh6jq1S9sTWMKFdAE4zAetcVziyiib33s15S0X8vRT4+SL3YTjDnZMsXkwGNw+j5PPlJk4HOBkehADWls4zpegPIOWI6SUxhaS/M8MvOf6G9ny7DMcOfgoJuGgcdzgFQ1GaFRzZwvQwFRqxA1IzJrtO4nFY/T5X0KlTGbbbtb/9fcIX48RK0ifcuqn/0Hu5ZdJZBKYugdai7hZpHc3FbOBqDSNdCXRnhTSl8Tf3sdl7iEevv4jVDSqWk21agHRhWJyeQs0ar3OxUFRNDzDlj+/gcnJPOHk69j0OeQTQ4RzSlSMcYaTjD98G7kffA4hSwWHhgwABIibJrH5L5Hh6wlz0xArEiuVp2c4fcVOLti7l8OP/BjH97Fx1MFDliRQ263mizeDjfJ4mRWsv+Iv+NEnboLym+y66/vMbPoAkz+YJT9WIen6BAQUf/EAmFVIog8T+6zeuJuE8Tnx8uOIFInDPOUXbiUl/cS9H8LmJ6taDWPGj/ew492XcviRB0FqNRGy2DuWJsCC/4sgRHSvPZ9E/xBr/uRa5k6N0nvu+3njlRlKLqQTMeqkqFQEQ1jdtKyHMUmi0gB/+rGrGUl0ccMnj+EnTqGOEms/0Ylvkdq+n0IZkDIEEfHJPMM7toFJY61d8P0OMdChGl2oBEUEG+VYvfsywmLAz67ajePFDH7kOjIja8iMP0U66RGMz1AJI3ANjuMhbg9udht7PngN13x0Fx++aisf23cdfd5FuJJBTAotj5EJRnFDF1MOkJkSvaU5spmVuMlMNYiXkaVdqPbhZdfx0vf+hdUX/z6ZPdeSny1y8FP/iI0CbGoLuubPID9JducWUpqsFm3OCq686mo+8VeXcPykMlqw3Hrbh1j3r/18+du3EcRTiBiyKHOVCAiJSgEXDq+GvEfCc4lKIMiSL26dg1gMGlfIDI6w8f2f4sUDt7D9w7dQ9IcYG88zm/eZOj1GZSrEcSMyuzYTRQY7W80cGs9w4Btf44mfHeWTH7+a/sDn0/d8ixeO/ZDYmQJrSXatImWHcINp5uZynLPRYeNAP6WTp6sZSOrK/LUJVAeK41OcGOX5f/8McWWaB/7uElw3Tab3XMpzb7HqgsspJrdS6dqHMxcSBTFS8BEboVEOLzrOa89O8syG8+n1Mhw8+l1S6WniKEA1xznDN1GecSnPnGJopWX/nndQPu7g62lKxQJinFot1JnHMm9kgrURrjVsXbsPsAz2XcCV73uA2M+SHdhJz9A7yHoZ5MwcbqGCn4+R2CISE1QKwBj/9fDXuffBu4BRSsUJouA05w1fhW8vZ2z8EOe+zeOKd/4e5RP9rCzCzFuHsVERx5gqculshTbldEOdUYuDdCLLxcN7+eWbP2V0/Al+8uAfsHfN5bx15CcE6ZNkRm4iDmMwEf5sjKOCaolstodVg2uJoxxqlaGe9fQ4/QxnL0PdvbxVHmfHzu0MdK2lcEzosyEbRlwOPPZQDVpDFdohCy0m0FC/qSpiPGZLU9z79M384aa/YSS7kwNH7+Cdqz7I8WyWU7aX0xPHSaV6gJhUwRKUAy5Yv5N9u77E1EQWi6IxWCtInKWgHjnN0Zs5F2fWoTKRY9Bz+J11/YyVHucXR57EdZNYG9a0rx1TaZsYqG/VCz0dcUEyrPSH2JLZxnhhlC88+scMpi6lJ3M5YUJw+zbjOxm8fEzSdbhoxc0cfXYl3cPTiKltRg64qUkqkxXyEzFp36PL8en3kmwxA1x4YZmP33c7GkXgCVi7pPu0J9C4cdQ2wFgjMN382/O38U1zJxCyZ+jTdHmXMOHM4vSOMB3N4kYVnJJPymSYHveJUsfYuDmJjW1tcxOy6QTH1VI5XWGF59AdKRdKN++9JMmtT97MkaPP4PlJ4riC1sG3OzzrSEDbPQhGDCoh12z6HM9NHGR1t8Oq1Ail4uvkChO4xmIwJCsWjS3WKROWlfFXXVDFMUJ/d4YXD+c48Vqe4e5eBqIkO3vXc96mPJ8/dCP/+eR9+F6SKK7QdPzxa70TdzhYshojppvv/uoeiuEMuwYuRyOLRgGuA6oCFpKhYhRQCzbCBjGOgGMcjh4dIxkNsK1vNev8LMOZkFH/fm5/9CscO/MKCS9NaKvgVexi1G3eiTu70Lzyq6/W1bAw5KM8sQ1wxcGNwVWDp1XQBkOXOogqBovakEKhhGdccHzcSjez4QuUzRSvV37FS6ef5ETuGODhe0lCW2YhbbYJ3LNyoVZpOWByxCXGxXUMXuySEBfFompwrEO3GlwRfMehUIbXThZIO1lWp/rx0of54RvXAn5tthS+m8ZiiWwwD17r4M9C2seAtLmvR7VUz4I8zyEZuSRxMbUDkBQZ1vVAJZ7GqLA2M0IgxyjHLyFdJzk48U1E0nhOF4pi1RJpML+YSoPpWz2hsW1JAo3Am8DXNjYEcPA8l2TFwcfBRSHy2L12LU9MfZ6x3JtsWLOJN4vP8eDJ66jEudo8CYyTJtLKwuS1ekfnF24B3KZ5CQLSJgaaayqpncZ5KUO65JIRD6uGrYPncGj6S9z/0lfwnG4OTd/NU2cOUIkDHKe/BlLnoUr9rn4W1aq8Ts8tDcuk0cVSJ2AcIekaMpLg/L61PJn7Z77z6h14bjexhjx26m6QDMZJYYkXJbc6kaYAbbR60yFzZzxLF3NLnA5LBRIi7Bhcx7Nzd3Pvq3fgu91VsIDr9mGMWwU6P09Dbm+3Vmu2WWL9zgQ6aaEJQMRscZptww6PTd/FN175Igk3S0yIajWTxBpVg1Iax7XBL23u6xha3acNoZZjlTYUa+/GooJgEHFBDX3eSjb0nMvB8ScwxqAS1bRf3YB0HmnDC/lyGm1XsDWd1VKLmY4nc20G1Z6ldv4vtZ+DrFWsDWp5PMKqBWkB3zElt4CGzlZvV0Y0zON2+mLxOlrbyS2qijEGxySIdWEDatZ8B4DLSWu/RVZZKgstpSXRhUNqUawqzGeXehZvAX82LtPYr5Omm8A3yzLnQotXrFVGTb+8NgHvpIRWDNLy2W7NsygnWgjUg45lfHdhQ1paGgY3ztMOfKehS2gfFsVA4/Z+Fou0E+nwcDag2w2V1oZm+W37r8RvnvwvULZ0/5zXhhgAAAAASUVORK5CYII=" alt=""></div>
+        </div>
+        <div class="browser-body">
+          <div class="compose">
+            <div class="avatar"></div>
+            <div class="compose-body">
+              <div class="compose-name">New post</div>
+              <div class="compose-sub">Posting publicly</div>
+              <div class="demo-field">
+                <span id="demoText">write a linkedin post about my promotion</span><span class="cursor"></span>
+              </div>
+              <div class="pill-toolbar">
+                <span class="chip active"><svg class="ico"><use href="#i-sparkle"/></svg>Enhance</span>
+                <span class="chip"><svg class="ico"><use href="#i-grid"/></svg>Tools</span>
+                <span class="chip key">⌥⇧E</span>
+              </div>
+            </div>
+          </div>
+          <div class="works-row">
+            <span class="label">Works everywhere you type —</span>
+            <span class="works-chip">Gmail</span>
+            <span class="works-chip">LinkedIn</span>
+            <span class="works-chip">X</span>
+            <span class="works-chip">Notion</span>
+            <span class="works-chip">Slack</span>
+            <span class="works-chip">Docs</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section id="features">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">Why it's different</span>
+      <h2>Not another AI tab to juggle.</h2>
+      <p>Prompt Engineer doesn't ask you to copy, paste, and switch windows. It works right where your cursor already is.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card" data-reveal>
+        <div class="ico-wrap"><svg class="ico"><use href="#i-sparkle"/></svg></div>
+        <h3>Enhance any prompt</h3>
+        <p>Type a rough idea into any AI chatbot, form, or comment box. One click turns it into a clear, detailed prompt that gets better answers.</p>
+      </div>
+      <div class="feature-card" data-reveal>
+        <div class="ico-wrap"><svg class="ico"><use href="#i-grid"/></svg></div>
+        <h3>Nine tools, one click away</h3>
+        <p>Translate, fix grammar, rewrite for tone, summarize, humanize AI text, and more — a shortcut away from wherever you're typing.</p>
+      </div>
+      <div class="feature-card" data-reveal>
+        <div class="ico-wrap"><svg class="ico"><use href="#i-keyboard"/></svg></div>
+        <h3>Shortcuts that stay out of Chrome's way</h3>
+        <p>Every shortcut runs on Alt+Shift, so nothing collides with your browser's own commands. One page lists them all.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tools" style="background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">The tools panel</span>
+      <h2>One panel. Nine jobs.</h2>
+      <p>Open the toolbar over any text field and reach for exactly the tool the moment calls for. Try one below.</p>
+    </div>
+
+    <div class="tools-shell" data-reveal>
+      <div class="tools-list" id="toolTabs"></div>
+      <div class="tool-preview">
+        <div class="kicker" id="previewKicker">// TRANSLATE</div>
+        <div class="preview-panes">
+          <div class="pane"><div class="pane-label">You type</div><div id="previewIn"></div></div>
+          <div class="pane out"><div class="pane-label">Prompt Engineer returns</div><div id="previewOut"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">How it works</span>
+      <h2>Three steps. No copy-paste.</h2>
+    </div>
+    <div class="steps" data-reveal>
+      <div class="step"><span class="num">1</span><h3>Type</h3><p>Write anything, anywhere — a comment box, an email, a chat window, a form.</p></div>
+      <div class="step"><span class="num">2</span><h3>Trigger</h3><p>Click the floating icon that appears over the field, or press a keyboard shortcut.</p></div>
+      <div class="step"><span class="num">3</span><h3>Get your result</h3><p>The text updates right there in the field. Nothing to copy, nothing to paste.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="shortcuts-section">
+  <div class="wrap">
+    <div class="shortcuts-band" data-reveal>
+      <div>
+        <div class="section-head" style="margin-bottom:0;">
+          <span class="eyebrow" style="color:var(--highlight);">Built for your keyboard</span>
+          <h2>Every tool, one shortcut away.</h2>
+          <p>Every combination uses Alt+Shift, so it never fights with Chrome's own shortcuts. A dedicated page inside the extension lists every one.</p>
+        </div>
+      </div>
+      <div class="kbd-grid">
+        <div class="kbd-row"><span class="left"><svg class="ico"><use href="#i-sparkle"/></svg>Enhance Prompt</span><kbd>Alt+Shift+E</kbd></div>
+        <div class="kbd-row"><span class="left"><svg class="ico"><use href="#i-globe"/></svg>Translate</span><kbd>Alt+Shift+T</kbd></div>
+        <div class="kbd-row"><span class="left"><svg class="ico"><use href="#i-check-circle"/></svg>Grammar Fix</span><kbd>Alt+Shift+G</kbd></div>
+        <div class="kbd-row"><span class="left"><svg class="ico"><use href="#i-briefcase"/></svg>Professional Tone</span><kbd>Alt+Shift+P</kbd></div>
+        <div class="kbd-row"><span class="left"><svg class="ico"><use href="#i-rocket"/></svg>Onboarding Creator</span><kbd>Alt+Shift+O</kbd></div>
+        <div class="kbd-row"><span class="left"><svg class="ico"><use href="#i-chip"/></svg>Humanize AI Text</span><kbd>Alt+Shift+H</kbd></div>
+        <div class="kbd-row"><span class="left"><svg class="ico"><use href="#i-align"/></svg>Summarize</span><kbd>Alt+Shift+S</kbd></div>
+        <div class="kbd-row"><span class="left"><svg class="ico"><use href="#i-list"/></svg>Bullet Points</span><kbd>Alt+Shift+B</kbd></div>
+        <div class="kbd-row"><span class="left"><svg class="ico"><use href="#i-hash"/></svg>Hashtag Generator</span><kbd>Alt+Shift+K</kbd></div>
+        <div class="kbd-row"><span class="left"><svg class="ico"><use href="#i-star"/></svg>Social Proof</span><kbd>Alt+Shift+R</kbd></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" style="background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head center" data-reveal>
+      <span class="eyebrow">Pricing</span>
+      <h2>Start free. Upgrade when you need more.</h2>
+      <p>Free gives you three AI enhancements a day. Paid plans unlock unlimited, Gemini-powered prompts and the full tools panel.</p>
+      <div class="currency-toggle">
+        <button type="button" class="active" data-currency="inr">₹ INR</button>
+        <button type="button" data-currency="usd">$ USD</button>
+      </div>
+    </div>
+
+    <div class="pricing-grid" data-reveal>
+      <div class="plan">
+        <h3>Free</h3>
+        <p class="tagline">Try Prompt Engineer</p>
+        <div><span class="price">₹0</span></div>
+        <span class="period">forever</span>
+        <ul>
+          <li><svg class="ico"><use href="#i-check"/></svg>3 AI enhancements / day</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Local template engine</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Prompt history saved</li>
+          <li class="off"><svg class="ico"><use href="#i-dash"/></svg>Real AI (Gemini) enhancements</li>
+          <li class="off"><svg class="ico"><use href="#i-dash"/></svg>Tools panel unlocked</li>
+        </ul>
+        <a class="btn btn-ghost" href="PASTE_CHROME_WEB_STORE_LINK_HERE" style="width:100%;">Add to Chrome</a>
+      </div>
+
+      <div class="plan">
+        <h3>Pro</h3>
+        <p class="tagline">Unlimited AI prompts</p>
+        <div><span class="price" data-inr="₹299" data-usd="$4.99">₹299</span></div>
+        <span class="period">/month</span>
+        <ul>
+          <li><svg class="ico"><use href="#i-check"/></svg>Unlimited AI enhancements</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Google Gemini-powered prompts</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Priority response speed</li>
+          <li class="off"><svg class="ico"><use href="#i-dash"/></svg>Tools panel</li>
+        </ul>
+        <a class="btn btn-ghost" href="PASTE_CHROME_WEB_STORE_LINK_HERE" style="width:100%;">Add to Chrome</a>
+      </div>
+
+      <div class="plan featured">
+        <span class="plan-tag">Most popular</span>
+        <h3>Premium</h3>
+        <p class="tagline">Pro + core tools</p>
+        <div><span class="price" data-inr="₹499" data-usd="$9.99">₹499</span></div>
+        <span class="period">/month</span>
+        <ul>
+          <li><svg class="ico"><use href="#i-check"/></svg>Everything in Pro</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Translate to any language</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Grammar Fix</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Professional Tone</li>
+          <li class="off"><svg class="ico"><use href="#i-dash"/></svg>Humanize / Summarize / Bullets / Hashtags</li>
+        </ul>
+        <a class="btn btn-primary" href="PASTE_CHROME_WEB_STORE_LINK_HERE" style="width:100%;">Add to Chrome</a>
+      </div>
+
+      <div class="plan">
+        <h3>Ultimate</h3>
+        <p class="tagline">Everything unlocked</p>
+        <div><span class="price" data-inr="₹899" data-usd="$14.99">₹899</span></div>
+        <span class="period">/month</span>
+        <ul>
+          <li><svg class="ico"><use href="#i-check"/></svg>Everything in Premium</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Humanize, Summarize, Bullets</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Hashtags, Onboarding, Social Proof</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>All future tools included</li>
+        </ul>
+        <a class="btn btn-ghost" href="PASTE_CHROME_WEB_STORE_LINK_HERE" style="width:100%;">Add to Chrome</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head center" data-reveal>
+      <span class="eyebrow">Questions</span>
+      <h2>Good to know</h2>
+    </div>
+    <div class="faq" data-reveal>
+      <details>
+        <summary>What's included in the free plan?<span class="plus"></span></summary>
+        <p>Three AI prompt enhancements a day using our built-in template engine — enough to try the extension before you commit to a plan.</p>
+      </details>
+      <details>
+        <summary>Do paid plans use real AI?<span class="plus"></span></summary>
+        <p>Yes. Pro, Premium, and Ultimate call the Google Gemini API through our secure server to generate tailored prompts and tool output. You never need your own API key.</p>
+      </details>
+      <details>
+        <summary>Does it work on every website?<span class="plus"></span></summary>
+        <p>Anywhere you can type — Gmail, LinkedIn, X, Notion, forms, and chat apps all work the same way.</p>
+      </details>
+      <details>
+        <summary>Is my text sent anywhere?<span class="plus"></span></summary>
+        <p>Free tools run locally in your browser. Paid tools send your text to Gemini through our server to generate a result. We don't sell your data — see our full Privacy Policy for details.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="final-cta" data-reveal>
+      <h2>Write like you mean it.</h2>
+      <p>Add Prompt Engineer to Chrome and turn your next rough draft into the version you actually wanted to send.</p>
+      <a class="btn btn-primary" href="PASTE_CHROME_WEB_STORE_LINK_HERE"><svg class="ico"><use href="#i-bolt"/></svg>Add to Chrome — it's free</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-row">
+    <div class="brand" style="font-size:14.5px;"><img src="data:image/png;base64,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" alt="" style="width:19px;height:19px;"> Prompt Engineer</div>
+    <div class="foot-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Contact</a>
+    </div>
+    <span>© 2026 Prompt Engineer. Not affiliated with Google.</span>
+  </div>
+</footer>
+
+<div class="sticky-cta" id="stickyCta">
+  <span>Add Prompt Engineer to Chrome</span>
+  <a class="btn btn-primary" href="PASTE_CHROME_WEB_STORE_LINK_HERE">Install free</a>
+</div>
+
+<script>
+  /* ---------- reveal on scroll (staggered) ---------- */
+  const revealEls = Array.from(document.querySelectorAll('[data-reveal]'));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const i = revealEls.indexOf(e.target);
+        e.target.style.transitionDelay = ((i % 3) * 70) + 'ms';
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+
+  /* ---------- sticky CTA ---------- */
+  const stickyCta = document.getElementById('stickyCta');
+  const heroEl = document.querySelector('.hero');
+  const stickyObs = new IntersectionObserver(([entry]) => {
+    stickyCta.classList.toggle('show', !entry.isIntersecting && window.scrollY > 200);
+  }, { threshold: 0 });
+  stickyObs.observe(heroEl);
+
+  /* ---------- hero demo: before -> after typewriter loop ---------- */
+  const before = "write a linkedin post about my promotion";
+  const afterPlain = "Write a warm, confident LinkedIn post announcing my promotion to Senior Product Manager. Thank my team, mention what I'm excited to build next, and keep it under 120 words.";
+  const afterHighlight = "Senior Product Manager";
+  const demoEl = document.getElementById('demoText');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let showingAfter = false;
+  let typeTimer = null;
+
+  function renderAfterHighlighted() {
+    const idx = afterPlain.indexOf(afterHighlight);
+    if (idx === -1) { demoEl.textContent = afterPlain; return; }
+    demoEl.innerHTML =
+      escapeHtml(afterPlain.slice(0, idx)) +
+      '<mark>' + escapeHtml(afterHighlight) + '</mark>' +
+      escapeHtml(afterPlain.slice(idx + afterHighlight.length));
+  }
+  function escapeHtml(s){ return s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+
+  function typeText(target, plain, onDone) {
+    let i = 0;
+    clearInterval(typeTimer);
+    typeTimer = setInterval(() => {
+      i += 2;
+      demoEl.textContent = plain.slice(0, i);
+      if (i >= plain.length) { clearInterval(typeTimer); if (onDone) onDone(); }
+    }, 14);
+  }
+
+  function cycleDemo() {
+    if (!showingAfter) {
+      typeText(demoEl, afterPlain, renderAfterHighlighted);
+    } else {
+      typeText(demoEl, before);
+    }
+    showingAfter = !showingAfter;
+  }
+  if (!reduceMotion) { setInterval(cycleDemo, 4600); }
+
+  /* ---------- interactive tool preview ---------- */
+  const TOOLS = [
+    { id:"translate", icon:"i-globe", label:"Translate", desc:"Any language, instantly",
+      inp:"can we reschedule tomorrow's call to 4pm?",
+      out:"क्या हम कल की कॉल शाम 4 बजे पर रीशेड्यूल कर सकते हैं?" },
+    { id:"grammar", icon:"i-check-circle", label:"Grammar Fix", desc:"Typos and slips, gone",
+      inp:"i think we should of launch it earlier, there was to many bugs",
+      out:"I think we should have launched it earlier — there were too many bugs." },
+    { id:"professional", icon:"i-briefcase", label:"Professional Tone", desc:"Client-ready in one click",
+      inp:"hey can u send me that file when u get a sec, kinda need it asap",
+      out:"Hi, could you please send over that file when you have a moment? I need it fairly soon — thank you." },
+    { id:"onboarding", icon:"i-rocket", label:"Onboarding Creator", desc:"Welcome messages, drafted",
+      inp:"new users don't know how to start a project",
+      out:"Welcome aboard! To create your first project, click \"New\" in the top bar, name it, and invite your team — you'll be up and running in under a minute." },
+    { id:"humanize", icon:"i-chip", label:"Humanize AI Text", desc:"Sounds like you wrote it",
+      inp:"Our solution leverages cutting-edge technology to optimize operational efficiency and drive synergistic outcomes.",
+      out:"Our tool uses smart automation to help teams work faster and get more done together." },
+    { id:"summarize", icon:"i-align", label:"Summarize", desc:"The gist, not the wall of text",
+      inp:"[Pasted] A 900-word update covering Q3 revenue, hiring, roadmap slips, and customer churn...",
+      out:"Q3 revenue grew 12%, hiring is on track, but two roadmap items slipped and churn ticked up 2%." },
+    { id:"bullets", icon:"i-list", label:"Bullet Points", desc:"Clean, scannable structure",
+      inp:"we need to fix the login bug, update the pricing page, and follow up with the design team about icons",
+      out:"• Fix the login bug\n• Update the pricing page\n• Follow up with design on icons" },
+    { id:"hashtags", icon:"i-hash", label:"Hashtag Generator", desc:"Tags that fit the post",
+      inp:"Just shipped our new dashboard after 3 months of work!",
+      out:"#ProductLaunch #BuildInPublic #Dashboard #Startup #ShipIt" },
+    { id:"social_proof", icon:"i-star", label:"Social Proof", desc:"Reviews and testimonials",
+      inp:"a happy customer of our project management app",
+      out:"\"This app cut our weekly status meetings in half. Everything we need is finally in one place.\" — Verified user" }
+  ];
+
+  const tabsEl = document.getElementById('toolTabs');
+  const kickerEl = document.getElementById('previewKicker');
+  const inEl = document.getElementById('previewIn');
+  const outEl = document.getElementById('previewOut');
+
+  function renderTabs(activeId){
+    tabsEl.innerHTML = TOOLS.map(t => `
+      <button type="button" class="tool-tab ${t.id===activeId?'active':''}" data-id="${t.id}">
+        <span class="ico-wrap"><svg class="ico"><use href="#${t.icon}"/></svg></span>
+        <span><strong>${t.label}</strong><br><span>${t.desc}</span></span>
+      </button>`).join('');
+    tabsEl.querySelectorAll('.tool-tab').forEach(btn => {
+      btn.addEventListener('click', () => selectTool(btn.dataset.id));
+    });
+  }
+
+  function selectTool(id){
+    const t = TOOLS.find(x => x.id === id);
+    kickerEl.textContent = "// " + t.label.toUpperCase();
+    inEl.textContent = t.inp;
+    outEl.textContent = t.out;
+    renderTabs(id);
+  }
+
+  selectTool(TOOLS[0].id);
+
+  /* ---------- currency toggle ---------- */
+  const curButtons = document.querySelectorAll('.currency-toggle button');
+  curButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      curButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const cur = btn.dataset.currency;
+      document.querySelectorAll('.price[data-inr]').forEach(p => {
+        p.textContent = cur === 'usd' ? p.dataset.usd : p.dataset.inr;
+      });
+    });
+  });
+</script>
+</body>
+</html>
